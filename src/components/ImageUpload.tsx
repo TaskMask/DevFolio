@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { X } from 'lucide-react';
 import { UploadDropzone } from '@/lib/uploadthing';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface ImageUploadProps {
   onUploadComplete: (url: string) => void;
@@ -18,6 +19,12 @@ export default function ImageUpload({
   currentImage, 
   className = ""
 }: ImageUploadProps) {
+  const { user } = useAuth();
+
+  const getAuthToken = async () => {
+    if (!user) return null;
+    return await user.getIdToken();
+  };
   
   useEffect(() => {
     console.log('🖼️ ImageUpload: Component mounted');
@@ -48,8 +55,10 @@ export default function ImageUpload({
             <Image
               src={currentImage}
               alt="Project preview"
-              fill
-              className="object-cover"
+              width={400}
+              height={256}
+              className="object-cover w-full h-full"
+              unoptimized={true}
             />
           </div>
         </div>
@@ -74,6 +83,11 @@ export default function ImageUpload({
           <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-gray-400 transition-colors">
             <UploadDropzone
               endpoint="projectImageUploader"
+              appearance={{
+                button: "ut-button:bg-blue-600 ut-button:hover:bg-blue-700",
+                container: "border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-gray-400 transition-colors",
+                label: "text-gray-600",
+              }}
               onClientUploadComplete={(res) => {
                 console.log('🖼️ ImageUpload: Upload completed, full response:', JSON.stringify(res, null, 2));
                 if (res && res.length > 0 && res[0].url) {
@@ -91,7 +105,6 @@ export default function ImageUpload({
               onDrop={(acceptedFiles) => {
                 console.log('🖼️ ImageUpload: Files dropped:', acceptedFiles);
               }}
-              className="ut-button:bg-blue-600 ut-button:hover:bg-blue-700"
             />
           </div>
           

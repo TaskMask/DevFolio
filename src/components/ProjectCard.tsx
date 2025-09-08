@@ -129,6 +129,7 @@ export default function ProjectCard({ project, author, onLike }: ProjectCardProp
               width={400}
               height={192}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              unoptimized={true}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-300" />
             {/* Hover overlay with project info */}
