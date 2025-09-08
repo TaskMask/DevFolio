@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import Image from 'next/image';
 import CursorTracker from "@/components/CursorTracker";
 import ClientOnlyNavigation from "@/components/ClientOnlyNavigation";
 import CommentBox from "@/components/CommentBox";
@@ -198,9 +199,11 @@ export default function ProjectPage() {
                 <div className="flex items-center justify-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
                     {author.image ? (
-                      <img
+                      <Image
                         src={author.image}
                         alt={author.name}
+                        width={48}
+                        height={48}
                         className="w-12 h-12 rounded-full object-cover"
                       />
                     ) : (
@@ -267,9 +270,11 @@ export default function ProjectPage() {
             {project.imageUrl && (
               <div className="mb-12">
                 <div className="relative h-96 w-full overflow-hidden rounded-3xl">
-                  <img
+                  <Image
                     src={project.imageUrl}
                     alt={project.title}
+                    width={800}
+                    height={384}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />

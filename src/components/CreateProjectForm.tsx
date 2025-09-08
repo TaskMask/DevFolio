@@ -41,9 +41,6 @@ export default function CreateProjectForm({ className = "" }: CreateProjectFormP
   });
 
   const imageUrl = watch('imageUrl');
-  const title = watch('title');
-  const description = watch('description');
-  const techStack = watch('techStack');
 
   const handleImageUpload = (url: string) => {
     console.log('🖼️ CreateProjectForm: Setting imageUrl to:', url);

@@ -12,8 +12,7 @@ import {
   orderBy, 
   limit as firestoreLimit,
   increment,
-  serverTimestamp,
-  Timestamp
+  serverTimestamp
 } from 'firebase/firestore';
 import { db } from './firebase';
 import { UserQuery, ProjectQuery, COLLECTIONS } from './firestore-types';

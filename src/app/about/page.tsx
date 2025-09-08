@@ -47,7 +47,7 @@ export default function AboutPage() {
                   DevFolio is a comprehensive platform designed for developers, students, and creators to showcase their coding projects in a beautiful, interactive format.
                 </p>
                 <p className="text-white/70 leading-relaxed">
-                  Whether you're building your first portfolio or you're an experienced developer looking to share your latest creations, DevFolio provides the perfect space to display your work and connect with like-minded individuals.
+                  Whether you&apos;re building your first portfolio or you&apos;re an experienced developer looking to share your latest creations, DevFolio provides the perfect space to display your work and connect with like-minded individuals.
                 </p>
               </CardContent>
             </Card>
@@ -137,7 +137,7 @@ export default function AboutPage() {
                   DevFolio brings together developers from all backgrounds - students learning their first programming language, professionals working on cutting-edge projects, and hobbyists building for fun.
                 </p>
                 <p className="text-white/70 leading-relaxed">
-                  We believe in the power of sharing knowledge, providing constructive feedback, and celebrating each other's achievements in the world of code.
+                  We believe in the power of sharing knowledge, providing constructive feedback, and celebrating each other&apos;s achievements in the world of code.
                 </p>
               </CardContent>
             </Card>
@@ -152,7 +152,7 @@ export default function AboutPage() {
                   DevFolio is built with ❤️ and is open for contributions. We welcome developers who want to help improve the platform and add new features.
                 </p>
                 <p className="text-white/70 leading-relaxed mb-6">
-                  Whether it's fixing bugs, adding features, or improving documentation, every contribution makes DevFolio better for everyone.
+                  Whether it&apos;s fixing bugs, adding features, or improving documentation, every contribution makes DevFolio better for everyone.
                 </p>
                 <Button className="btn-gradient" asChild>
                   <a href="https://github.com/TaskMask/DevFolio" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
@@ -169,7 +169,7 @@ export default function AboutPage() {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold text-white mb-4">Ready to Get Started?</h2>
               <p className="text-white/80 leading-relaxed mb-6 max-w-2xl mx-auto">
-                Join our growing community of developers and start showcasing your projects today. It's free, easy to use, and designed to help you shine.
+                Join our growing community of developers and start showcasing your projects today. It&apos;s free, easy to use, and designed to help you shine.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button className="btn-gradient" asChild>

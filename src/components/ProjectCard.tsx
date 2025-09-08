@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Project, User } from '@/lib/firestore-types';
 import { projectOperations } from '@/lib/firestore-operations';
 import { Dialog, DialogTrigger, DialogContent, DialogClose } from '@/components/ui/dialog';
@@ -122,9 +123,11 @@ export default function ProjectCard({ project, author, onLike }: ProjectCardProp
             className="relative h-48 w-full overflow-hidden rounded-t-lg cursor-pointer"
             onClick={handleProjectClick}
           >
-            <img
+            <Image
               src={project.imageUrl}
               alt={project.title}
+              width={400}
+              height={192}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-300" />
@@ -169,9 +172,11 @@ export default function ProjectCard({ project, author, onLike }: ProjectCardProp
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
                 {author.image ? (
-                  <img
+                  <Image
                     src={author.image}
                     alt={author.name}
+                    width={32}
+                    height={32}
                     className="w-8 h-8 rounded-full object-cover"
                   />
                 ) : (

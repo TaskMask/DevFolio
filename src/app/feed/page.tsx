@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import CursorTracker from "@/components/CursorTracker";
 import ClientOnlyNavigation from "@/components/ClientOnlyNavigation";
 import ProjectCard from "@/components/ProjectCard";
@@ -12,7 +12,6 @@ import { ChevronRight, Loader2, RefreshCw } from 'lucide-react';
 
 function FeedContent() {
   const router = useRouter();
-  const _searchParams = useSearchParams();
   const [projects, setProjects] = useState<Project[]>([]);
   const [authors, setAuthors] = useState<Record<string, User>>({});
   const [loading, setLoading] = useState(true);
@@ -22,7 +21,6 @@ function FeedContent() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [_newProjectId, _setNewProjectId] = useState<string | null>(null);
   const [generatingProjects, setGeneratingProjects] = useState(false);
 
   // Prevent hydration mismatch
@@ -119,11 +117,6 @@ function FeedContent() {
     const nextPage = page + 1;
     setPage(nextPage);
     loadProjects(nextPage, true);
-  };
-
-  const handleLike = () => {
-    // Refresh the current page to get updated like counts
-    loadProjects(1);
   };
 
   const handleRefresh = async () => {
