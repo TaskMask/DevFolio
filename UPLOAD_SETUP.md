@@ -16,7 +16,7 @@ DevFolio uses UploadThing for handling file uploads with the following configura
    - **Max file size**: 1MB
    - **File types**: JPG, PNG, WEBP
    - **Max files**: 1 per upload
-   - **Purpose**: User profile pictures
+   - **Purpose**: User profile pictures.
 
 ### Setup Instructions
 
