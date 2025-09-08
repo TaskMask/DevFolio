@@ -267,6 +267,7 @@ export default function ProjectPage() {
             </div>
 
             {/* Project Image */}
+            {/* Project Image */}
             {project.imageUrl && (
               <div className="mb-12">
                 <div className="relative h-96 w-full overflow-hidden rounded-3xl">
@@ -280,9 +281,7 @@ export default function ProjectPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                 </div>
               </div>
-            )}
-
-            {/* Project Description */}
+            )}            {/* Project Description */}
             <Card className="glass-dark border-violet-500/20 mb-12">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-white mb-4">About This Project</h2>

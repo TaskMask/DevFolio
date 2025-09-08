@@ -2,12 +2,13 @@ import CursorTracker from "@/components/CursorTracker";
 import ClientOnlyNavigation from "@/components/ClientOnlyNavigation";
 
 interface UserProfilePageProps {
-  params: {
+  params: Promise<{
     handle: string;
-  };
+  }>;
 }
 
-export default function UserProfilePage({ params }: UserProfilePageProps) {
+export default async function UserProfilePage({ params }: UserProfilePageProps) {
+  const { handle } = await params;
   return (
     <div className="min-h-screen gradient-bg relative overflow-hidden">
       <CursorTracker />
@@ -27,7 +28,7 @@ export default function UserProfilePage({ params }: UserProfilePageProps) {
               User Profile
             </h1>
             <p className="text-lg lg:text-xl text-white/80 mb-8 max-w-2xl mx-auto animate-fade-in-up animate-delay-200">
-              Profile for: <span className="text-violet-300 font-bold">@{params.handle}</span>
+              Profile for: <span className="text-violet-300 font-bold">@{handle}</span>
             </p>
             
             <div className="grid md:grid-cols-3 gap-8 mt-12">
