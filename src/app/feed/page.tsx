@@ -12,7 +12,7 @@ import { ChevronRight, Loader2, RefreshCw } from 'lucide-react';
 
 function FeedContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const _searchParams = useSearchParams();
   const [projects, setProjects] = useState<Project[]>([]);
   const [authors, setAuthors] = useState<Record<string, User>>({});
   const [loading, setLoading] = useState(true);
@@ -22,7 +22,7 @@ function FeedContent() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [newProjectId, setNewProjectId] = useState<string | null>(null);
+  const [_newProjectId, _setNewProjectId] = useState<string | null>(null);
   const [generatingProjects, setGeneratingProjects] = useState(false);
 
   // Prevent hydration mismatch
@@ -239,22 +239,6 @@ function FeedContent() {
               Discover amazing projects from the community. Like, comment, and get inspired!
             </p>
           </div>
-
-          {newProjectId && (
-            <div className="text-center mb-8">
-              <div className="glass-dark p-6 rounded-3xl border-green-500/20 max-w-md mx-auto">
-                <p className="text-green-400 mb-4">🎉 Project created successfully! It should appear at the top of the feed.</p>
-                <Button 
-                  onClick={handleRefresh}
-                  className="bg-green-500 hover:bg-green-600 text-white"
-                  size="sm"
-                >
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                  Refresh Feed
-                </Button>
-              </div>
-            </div>
-          )}
 
           {error && (
             <div className="text-center mb-8">

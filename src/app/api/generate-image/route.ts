@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 // This API route generates AI images for projects
-export async function POST(request: NextRequest) {
+export async function POST(request: Request) {
   try {
-    const { prompt, style, projectTitle, techStack } = await request.json();
+    const { prompt, techStack, projectTitle, style } = await request.json();
 
     // For now, we'll use Unsplash as a reliable source of high-quality images
     // In the future, this can be enhanced with actual AI generation services like:
